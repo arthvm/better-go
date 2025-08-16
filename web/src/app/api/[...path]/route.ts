@@ -2,7 +2,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
-const GO_API_URL = process.env.GO_API_URL || "http://localhost:3000";
+const GO_API_URL = process.env.GO_API_URL || "http://localhost:8080";
 
 interface HandlerParams {
 	params: Promise<{ path: string[] }>;

@@ -21,20 +21,27 @@ export function GoAPITest() {
     setApiResponse("");
 
     const response = await fetch("/api/me")
-      .then((x) => x.json())
-      .then((x) => ({
-        data: x,
-        error: null,
-      }))
-      .catch((e) => ({ error: e, data: null }));
+      .then(async (x) => {
+        if (!x.ok) {
+          const res = await x.json();
+          throw res.error;
+        }
 
-    if (response.error) {
+        return x;
+      })
+      .then((x) => x.json())
+      .then((x) => ({ data: x }))
+      .catch((e) => ({ error: e }));
+
+    if ("error" in response) {
       setApiResponse(`❌ Go API Error: ${response.error}`);
     } else {
       setApiResponse(
         `✅ Go API Success: ${JSON.stringify(response.data, null, 2)}`,
       );
     }
+
+    setApiLoading(false);
   };
 
   return (
